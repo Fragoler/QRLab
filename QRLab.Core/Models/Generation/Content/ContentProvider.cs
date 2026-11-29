@@ -2,7 +2,9 @@ using System.Globalization;
 
 namespace QRLab.Core.Models.Generation.Content;
 
-/// <summary>Creates payloads independently of the barcode format and rendering.</summary>
+/// <summary>
+/// Creates payloads for barcodes
+/// </summary>
 public abstract class ContentProvider
 {
     public abstract string Create(GenerationOptions options, int number);
@@ -29,17 +31,19 @@ public sealed class TextContentProvider : ContentProvider
 
 public sealed class RandomContentProvider : ContentProvider
 {
-    public const string Alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
+    private const string Alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
 
     public override string Create(GenerationOptions options, int number)
     {
         var alphabet = Alphabet;
         var length = options.RandomLength;
         if (length is < 1 or > GenerationLimits.MaximumContentLength)
-            throw new ArgumentException("Укажите допустимую длину случайной строки.");
-        return string.Create(length, alphabet, (characters, source) =>
+            throw new ArgumentException("Укажите допустимую длину случайной строки");
+        
+        var random = new Random(options.RandomForEachSample ? unchecked(options.Seed + number) : options.Seed);
+        return string.Create(length, (alphabet, random), (characters, source) =>
         {
-            for (var i = 0; i < characters.Length; i++) characters[i] = source[Random.Shared.Next(source.Length)];
+            for (var i = 0; i < characters.Length; i++) characters[i] = source.alphabet[source.random.Next(source.alphabet.Length)];
         });
     }
 }

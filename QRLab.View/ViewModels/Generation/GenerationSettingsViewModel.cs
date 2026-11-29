@@ -29,9 +29,7 @@ public sealed partial class GenerationSettingsViewModel : ObservableObject
     }
     public IReadOnlyList<EnumOption<GenerationMode>> Modes => GenerationChoices.Modes;
     public IReadOnlyList<EnumOption<CodeKind>> Formats => GenerationChoices.Formats;
-    public IReadOnlyList<EnumOption<ContentSource>> Sources => IsBatch
-        ? GenerationChoices.Sources
-        : GenerationChoices.SingleSources;
+    public IReadOnlyList<EnumOption<ContentSource>> Sources => GenerationChoices.Sources;
     
     public GenerationInputLimits Limits { get; } = new();
 
@@ -39,7 +37,9 @@ public sealed partial class GenerationSettingsViewModel : ObservableObject
     [ObservableProperty] private CodeKind _format = GenerationDefaults.Kind;
     [ObservableProperty] private ContentSource _source = GenerationDefaults.Source;
     [ObservableProperty] private string _template = GenerationDefaults.Template;
-    [ObservableProperty] private decimal? _randomLength = GenerationDefaults.RandomLength;
+    [ObservableProperty] private int _randomLength = GenerationDefaults.RandomLength;
+    [ObservableProperty] private decimal? _seed = GenerationDefaults.Seed;
+    [ObservableProperty] private bool _randomForEachSample = GenerationDefaults.RandomForEachSample;
     [ObservableProperty] private decimal? _firstNumber = GenerationDefaults.FirstNumber;
     [ObservableProperty] private decimal? _count = GenerationDefaults.Count;
     [ObservableProperty] private decimal? _imageWidth = GenerationDefaults.Width;
@@ -50,7 +50,7 @@ public sealed partial class GenerationSettingsViewModel : ObservableObject
     public bool IsQr => Format == CodeKind.QrCode;
     public bool IsBarcode => Format == CodeKind.Barcode;
     public bool IsBatch => Mode == GenerationMode.Batch;
-    public bool IsRandom => IsBatch && Source == ContentSource.RandomString;
+    public bool IsRandom => Source == ContentSource.RandomString;
     public bool IsText => !IsRandom;
     public string ContentUsage
     {
@@ -90,8 +90,6 @@ public sealed partial class GenerationSettingsViewModel : ObservableObject
     }
     partial void OnModeChanged(GenerationMode value)
     {
-        if (!IsBatch && Source == ContentSource.RandomString) Source = GenerationDefaults.Source;
-        OnPropertyChanged(nameof(Sources));
         OnPropertyChanged(nameof(IsRandom));
         OnPropertyChanged(nameof(IsText));
         OnPropertyChanged(nameof(IsBatch));
@@ -110,7 +108,9 @@ public sealed partial class GenerationSettingsViewModel : ObservableObject
             Count = IsBatch ? Integer(Count) : GenerationDefaults.SingleCount,
             Width = Integer(ImageWidth), Height = Integer(ImageHeight),
             QuietZone = Integer(QuietZone), Source = Source,
-            RandomLength = Source == ContentSource.RandomString ? Integer(RandomLength) : GenerationDefaults.RandomLength
+            RandomLength = Source == ContentSource.RandomString ? RandomLength : GenerationDefaults.RandomLength,
+            Seed = Source == ContentSource.RandomString ? Integer(Seed) : GenerationDefaults.Seed,
+            RandomForEachSample = Source == ContentSource.RandomString ? RandomForEachSample : GenerationDefaults.RandomForEachSample
         };
     }
 
@@ -126,14 +126,15 @@ public sealed partial class GenerationSettingsViewModel : ObservableObject
         Template = settings.Template;
         FirstNumber = settings.FirstNumber;
         Count = count;
-        Mode = count == GenerationDefaults.SingleCount && settings.Source != ContentSource.RandomString
-            ? GenerationMode.Single : GenerationMode.Batch;
+        Mode = count == GenerationDefaults.SingleCount ? GenerationMode.Single : GenerationMode.Batch;
         Format = settings.Kind;
         ImageWidth = settings.Width;
         ImageHeight = settings.Height;
         QuietZone = settings.QuietZone;
         Source = settings.Source;
         RandomLength = settings.RandomLength;
+        Seed = settings.Seed;
+        RandomForEachSample = settings.RandomForEachSample;
         if (settings is QrGenerationOptions qr)
         {
             Qr.Version = qr.Version;

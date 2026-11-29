@@ -6,6 +6,8 @@ namespace QRLab.Core.Models.Generation;
 public static class GenerationDefaults
 {
     public const int RandomLength = 16;
+    public const int Seed = 67;
+    public const bool RandomForEachSample = true;
     public const string Template = "LAB-2026-{num}";
     public const string NumberPlaceholder = "{num}";
     public const string NumberFormat = "0000";

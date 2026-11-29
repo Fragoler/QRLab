@@ -138,15 +138,26 @@
                 <TextBlock Text="Содержимое" Classes="label"/>
                 <TextBox Text="{Binding Settings.Template, Mode=TwoWay}"
                          AcceptsReturn="True" Height="62" TextWrapping="Wrap"
-                         ToolTip.Tip="{}{num} — порядковый номер образца вида заполнемый слева нулями до 4х символов"/>
+                         ToolTip.Tip="{}{num} — порядковый номер образца заполнемый слева нулями до 4х символов"/>
               </StackPanel>
-              <StackPanel IsVisible="{Binding Settings.IsRandom}" Spacing="5">
-                <TextBlock Text="Длина случайной строки" Classes="label"/>
-                <NumericUpDown Value="{Binding Settings.RandomLength, Mode=TwoWay}"
-                               Minimum="{Binding Settings.Limits.ContentLength.Minimum}"
-                               Maximum="{Binding Settings.Limits.ContentLength.Maximum}"
-                               FormatString="0"
-                               ToolTip.Tip="Случайная строка для каждого образца: a–z, 0–9."/>
+              <StackPanel IsVisible="{Binding Settings.IsRandom}" Spacing="8">
+                <StackPanel Spacing="1">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <TextBlock Text="Длина случайной строки" Classes="label"/>
+                    <NumericUpDown Grid.Column="1" Value="{Binding Settings.RandomLength, Mode=TwoWay}"
+                                   Minimum="{Binding Settings.Limits.ContentLength.Minimum}"
+                                   Maximum="{Binding Settings.Limits.ContentLength.Maximum}"
+                                   FormatString="0"
+                                   ToolTip.Tip="Случайная строка: a–z, 0–9."/>
+                  </Grid>
+                  <Slider Minimum="{Binding Settings.Limits.ContentLength.Minimum}" Maximum="{Binding Settings.Limits.ContentLength.Maximum}"
+                          Value="{Binding Settings.RandomLength, Mode=TwoWay}"/>
+                </StackPanel>
+
+                <TextBlock Text="Семя" Classes="label"/>
+                <NumericUpDown Value="{Binding Settings.Seed, Mode=TwoWay}" Minimum="0" Maximum="2147483647" FormatString="0"/>
+                <CheckBox Content="Случайный для каждого" IsChecked="{Binding Settings.RandomForEachSample, Mode=TwoWay}"
+                          ToolTip.Tip="Семя = базовое семя + номер образца в пакете"/>
               </StackPanel>
               <TextBlock Text="{Binding Settings.ContentUsage}"
                          HorizontalAlignment="Right"/>

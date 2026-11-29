@@ -39,12 +39,9 @@ public static class GenerationChoices
     public static IReadOnlyList<EnumOption<ContentSource>> Sources { get; } = Array.AsReadOnly<EnumOption<ContentSource>>(
     [
         new(ContentSource.NumberedTemplate, "Строка-шаблон с номером"),
-        new(ContentSource.Text, "Произвольный текст"),
-        new(ContentSource.RandomString, "Случайная строка произвольной длины")
+        new(ContentSource.Text, "Строка"),
+        new(ContentSource.RandomString, "Случайная строка")
     ]);
-
-    public static IReadOnlyList<EnumOption<ContentSource>> SingleSources { get; } =
-        Array.AsReadOnly(Sources.Where(option => option.Id != ContentSource.RandomString).ToArray());
 
     public static string Name<T>(IReadOnlyList<EnumOption<T>> options, T value) where T : struct, Enum =>
         options.Single(option => EqualityComparer<T>.Default.Equals(option.Id, value)).Name;

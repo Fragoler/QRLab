@@ -212,15 +212,59 @@ public sealed class GenerationTests : IDisposable
         vm.ApplyOptions(loaded.Samples[0].Settings, loaded.Samples.Count);
         Assert.True(vm.IsRandom);
         Assert.Equal(23, vm.RandomLength);
+        Assert.Equal((decimal?)GenerationDefaults.Seed, vm.Seed);
         vm.ApplyOptions(settings, 1);
         Assert.True(vm.IsRandom);
-        Assert.Equal(GenerationMode.Batch, vm.Mode);
-        vm.Mode = GenerationMode.Single;
-        Assert.DoesNotContain(vm.Sources, option => option.Id == ContentSource.RandomString);
-        Assert.False(vm.IsRandom);
-        Assert.NotEqual(ContentSource.RandomString, vm.ToOptions().Source);
+        Assert.Equal(GenerationMode.Single, vm.Mode);
+        vm.Mode = GenerationMode.Batch;
+        Assert.Contains(vm.Sources, option => option.Id == ContentSource.RandomString);
+        Assert.True(vm.IsRandom);
+        var options = vm.ToOptions();
+        Assert.Equal(ContentSource.RandomString, options.Source);
+        Assert.Equal(23, options.RandomLength);
+        Assert.Equal(settings.Seed, options.Seed);
+        Assert.True(options.RandomForEachSample);
     }
 
+
+    [Fact]
+    public void RandomStringSeedsMakeGenerationReproducible()
+    {
+        GenerationOptions options = new QrGenerationOptions
+        {
+            Source = ContentSource.RandomString, RandomLength = 23, Count = 3, FirstNumber = 10, Seed = 7
+        };
+        var first = _generator.CreateSamples(options);
+        Assert.Equal(first.Select(s => s.Content), _generator.CreateSamples(options).Select(s => s.Content));
+        Assert.Equal(3, first.Select(s => s.Content).Distinct().Count());
+        var shifted = _generator.CreateSamples(options with { FirstNumber = 11, Count = 1 });
+        Assert.Equal(first[1].Content, Assert.Single(shifted).Content);
+        var fixedSeed = _generator.CreateSamples(options with { RandomForEachSample = false });
+        Assert.Single(fixedSeed.Select(s => s.Content).Distinct());
+    }
+
+    [Fact]
+    public void SeedSettingsSurviveStorageAndMatchTheViewModel()
+    {
+        var options = new QrGenerationOptions
+        {
+            Source = ContentSource.RandomString, RandomLength = 12, Count = 2, Seed = 1234, RandomForEachSample = true
+        };
+        var storage = TestApplicationFactory.CreateStorage();
+        var folder = Path.Combine(_root, "random-seed");
+        var generated = _generator.CreateSamples(options);
+        storage.Save(generated, new(folder));
+        var loaded = storage.Load(folder).Samples;
+        Assert.Equal(generated.Select(s => s.Content), loaded.Select(s => s.Content));
+        Assert.All(loaded, sample => Assert.Equal(options, sample.Settings));
+        var settings = new GenerationSettingsViewModel();
+        settings.ApplyOptions(loaded[0].Settings, loaded.Count);
+        Assert.Equal(options, settings.ToOptions());
+        settings.Source = ContentSource.Text;
+        var text = settings.ToOptions();
+        Assert.Equal(GenerationDefaults.Seed, text.Seed);
+        Assert.Equal(GenerationDefaults.RandomForEachSample, text.RandomForEachSample);
+    }
 
     [Theory]
     [InlineData(0)]

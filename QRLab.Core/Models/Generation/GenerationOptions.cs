@@ -22,6 +22,8 @@ public abstract record GenerationOptions
     public int QuietZone { get; init; } = GenerationDefaults.QuietZone;
     public ContentSource Source { get; init; } = GenerationDefaults.Source;
     public int RandomLength { get; init; } = GenerationDefaults.RandomLength;
+    public int Seed { get; init; } = GenerationDefaults.Seed;
+    public bool RandomForEachSample { get; init; } = GenerationDefaults.RandomForEachSample;
 
     public virtual void Validate()
     {
