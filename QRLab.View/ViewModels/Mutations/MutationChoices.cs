@@ -21,8 +21,8 @@ public static class MutationChoices
 
     public static IReadOnlyList<EnumOption<DriftMode>> DriftModes { get; } = Array.AsReadOnly<EnumOption<DriftMode>>(
     [
-        new(DriftMode.Vector, "Вектор", "coordinates-coordination-svgrepo-com"),
-        new(DriftMode.Angle, "Угол", "angle-svgrepo-com")
+        new(DriftMode.Vector, "Вектор", "coordinates"),
+        new(DriftMode.Angle, "Угол", "angle")
     ]);
 
     public static IReadOnlyList<EnumOption<MutationKind>> Operations { get; } = Array.AsReadOnly<EnumOption<MutationKind>>(
