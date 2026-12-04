@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:QRLab.View.ViewModels.Mutations"
              xmlns:local="using:QRLab.View.Views.Mutations"
+             xmlns:common="using:QRLab.View.ViewModels.Common"
              xmlns:icons="using:QRLab.View.Controls"
              x:Class="QRLab.View.Views.Mutations.MarkerSettingsView"
              x:DataType="vm:MarkerSettingsViewModel">
@@ -24,5 +25,53 @@
         </StackPanel>
       </Button>
     </Grid>
+
+    <Border Classes="divider"/>
+
+    <TextBlock Text="Дрейф" Classes="label"/>
+    <ListBox Classes="tabs iconTabs"
+             ItemsSource="{Binding DriftModes}"
+             SelectedValue="{Binding DriftMode, Mode=TwoWay}"
+             SelectedValueBinding="{Binding Value, DataType=common:EnumOption}">
+      <ListBox.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Horizontal"/>
+        </ItemsPanelTemplate>
+      </ListBox.ItemsPanel>
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="common:EnumOption">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <icons:SvgIcon Source="{Binding Icon}"/>
+            <TextBlock Text="{Binding Name}"/>
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="8" IsVisible="{Binding IsVector}">
+      <StackPanel Spacing="5">
+        <TextBlock Text="Скорость X" Classes="label"/>
+        <NumericUpDown Value="{Binding DriftVx, Mode=TwoWay}" Minimum="-256" Maximum="256" Increment="0.1" FormatString="0.0"
+                       ToolTip.Tip="Образец с номером N: рисунок сдвинут по X на Vx × N пикселей"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="5">
+        <TextBlock Text="Скорость Y" Classes="label"/>
+        <NumericUpDown Value="{Binding DriftVy, Mode=TwoWay}" Minimum="-256" Maximum="256" Increment="0.1" FormatString="0.0"
+                       ToolTip.Tip="Образец с номером N: рисунок сдвинут по Y на Vy × N пикселей"/>
+      </StackPanel>
+    </Grid>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="8" IsVisible="{Binding IsAngle}">
+      <StackPanel Spacing="5">
+        <TextBlock Text="Угол, °" Classes="label"/>
+        <NumericUpDown Value="{Binding DriftAngle, Mode=TwoWay}" Minimum="-360" Maximum="360" Increment="1" FormatString="0"
+                       ToolTip.Tip="Направление дрейфа: 0 — вправо, 90 — вниз"/>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="5">
+        <TextBlock Text="Шаг, px/семпл" Classes="label"/>
+        <NumericUpDown Value="{Binding DriftStep, Mode=TwoWay}" Minimum="0" Maximum="256" Increment="0.1" FormatString="0.0"
+                       ToolTip.Tip="Образец с номером N: рисунок сдвинут вдоль угла на шаг × N пикселей"/>
+      </StackPanel>
+    </Grid>
+    <CheckBox Content="Автоматическая нормализация" IsChecked="{Binding DriftAutoNormalize, Mode=TwoWay}"
+              ToolTip.Tip="Скорость масштабируется так, чтобы рисунок прошёл от одного края кода до другого за все семплы набора"/>
   </StackPanel>
 </UserControl>

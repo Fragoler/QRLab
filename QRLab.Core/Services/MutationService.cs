@@ -17,12 +17,15 @@ public sealed class MutationService(SampleWorkspace workspace, IEnumerable<IImag
     {
         var frames = new List<MutationFrame>(operations.Count);
         var image = original;
+        var span = workspace.Samples.Count;
+        var firstNumber = span == 0 ? sampleNumber : workspace.Samples.Min(sample => sample.Preview.Number);
         foreach (var options in operations)
         {
             if (!_mutations.TryGetValue(options.Kind, out var mutation))
                 throw new ArgumentException("Реализация мутации не зарегистрирована.");
-            image = mutation.Apply(image, options.ForSample(sampleNumber));
             // Store base options so editing or reapplying never adds the sample number twice.
+            var resolved = options is MarkerOptions marker ? marker.WithSampleSpan(span, firstNumber) : options;
+            image = mutation.Apply(image, resolved.ForSample(sampleNumber));
             frames.Add(new(options, image));
         }
         return frames;
