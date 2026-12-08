@@ -441,13 +441,14 @@ public sealed class WindowTests
     }
 
     [AvaloniaFact]
-    public void LogoMenuControlsBorderlessWindow()
+    public void LogoMenuControlsWindowWithoutSystemChrome()
     {
         var window = new MainWindow { DataContext = TestApplicationFactory.CreateMainWindow() };
         try
         {
             window.Show();
-            Assert.Equal(WindowDecorations.None, window.WindowDecorations);
+            Assert.Equal(WindowDecorations.BorderOnly, window.WindowDecorations);
+            Assert.True(window.ExtendClientAreaToDecorationsHint);
             Assert.NotNull(window.Icon);
             var button = window.FindControl<Button>("WindowMenuButton")!;
             var menu = Assert.IsType<MenuFlyout>(button.Flyout);
@@ -487,7 +488,7 @@ public sealed class WindowTests
             var maximize = window.FindControl<Button>("MaximizeWindowButton")!;
             var close = window.FindControl<Button>("CloseWindowButton")!;
 
-            var buttons = new[] { (minimize, "minimize", "#343E41"), (maximize, "maximize", "#343E41"), (close, "close", "#C43E3E") };
+            var buttons = new[] { (minimize, "minimize", "#343E41"), (maximize, "maximize", "#343E41"), (close, "close", "#75D9BE") };
             foreach (var (button, expectedSource, expectedHoverColor) in buttons)
             {
                 var icon = Assert.Single(button.GetVisualDescendants().OfType<SvgIcon>());
@@ -507,11 +508,11 @@ public sealed class WindowTests
 
             maximize.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
             Assert.Equal(WindowState.Maximized, window.WindowState);
-            Assert.Equal("Восстановить", ToolTip.GetTip(maximize));
+            Assert.Equal("Восстановить", Avalonia.Automation.AutomationProperties.GetName(maximize));
 
             maximize.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
             Assert.Equal(WindowState.Normal, window.WindowState);
-            Assert.Equal("Развернуть", ToolTip.GetTip(maximize));
+            Assert.Equal("Развернуть", Avalonia.Automation.AutomationProperties.GetName(maximize));
 
             minimize.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
             Assert.Equal(WindowState.Minimized, window.WindowState);

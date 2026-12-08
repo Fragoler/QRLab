@@ -10,7 +10,8 @@
         Title="QRLab — лаборатория устойчивости кодов" 
         Width="1440" Height="940" 
         MinWidth="1180" MinHeight="760" 
-        WindowDecorations="None" 
+        WindowDecorations="BorderOnly"
+        ExtendClientAreaToDecorationsHint="True"
         CanResize="True">
   <Window.DataTemplates>
     <DataTemplate DataType="{x:Type generation:GenerationViewModel}">

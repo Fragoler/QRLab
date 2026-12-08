@@ -19,14 +19,12 @@ public partial class MainWindow : Window
         InitializeComponent();
         Closed += (_, _) => (DataContext as IDisposable)?.Dispose();
         Icon = ApplicationIcon.Value;
-        AddHandler(PointerPressedEvent, ResizeWindowPointerPressed, RoutingStrategies.Tunnel);
         PropertyChanged += (_, e) =>
         {
             if (e.Property == WindowStateProperty)
             {
                 var maximizeLabel = WindowState == WindowState.Maximized ? "Восстановить" : "Развернуть";
                 MaximizeWindowMenuItem.Header = maximizeLabel;
-                ToolTip.SetTip(MaximizeWindowButton, maximizeLabel);
                 AutomationProperties.SetName(MaximizeWindowButton, maximizeLabel);
             }
         };
@@ -46,32 +44,6 @@ public partial class MainWindow : Window
         if (e.Source is Visual source && source.GetVisualAncestors().Prepend(source).OfType<Button>().Any()) return;
         if (e.ClickCount == 2) ToggleMaximized();
         else BeginMoveDrag(e);
-        e.Handled = true;
-    }
-
-    private void ResizeWindowPointerPressed(object? sender, PointerPressedEventArgs e)
-    {
-        if (!CanResize || WindowState != WindowState.Normal || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
-        var point = e.GetPosition(this);
-        const double grip = 5;
-        var left = point.X < grip;
-        var right = point.X >= Bounds.Width - grip;
-        var top = point.Y < grip;
-        var bottom = point.Y >= Bounds.Height - grip;
-        WindowEdge? edge = (left, right, top, bottom) switch
-        {
-            (true, _, true, _) => WindowEdge.NorthWest,
-            (_, true, true, _) => WindowEdge.NorthEast,
-            (true, _, _, true) => WindowEdge.SouthWest,
-            (_, true, _, true) => WindowEdge.SouthEast,
-            (true, _, _, _) => WindowEdge.West,
-            (_, true, _, _) => WindowEdge.East,
-            (_, _, true, _) => WindowEdge.North,
-            (_, _, _, true) => WindowEdge.South,
-            _ => null
-        };
-        if (edge is null) return;
-        BeginResizeDrag(edge.Value, e);
         e.Handled = true;
     }
 
