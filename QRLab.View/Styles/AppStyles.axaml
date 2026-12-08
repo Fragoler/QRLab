@@ -93,6 +93,37 @@
     <Setter Property="Background" Value="Transparent"/>
   </Style>
   
+  <Style Selector="Button.windowControl">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="#FFFFFF"/>
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="Height" Value="28"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  
+  <Style Selector="Button.windowControl:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#343E41"/>
+    <Setter Property="Foreground" Value="#FFFFFF"/>
+  </Style>
+  
+  <Style Selector="Button.windowControl:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="#424F53"/>
+    <Setter Property="Foreground" Value="#FFFFFF"/>
+  </Style>
+  
+  <Style Selector="Button.windowControl.close:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#C43E3E"/>
+    <Setter Property="Foreground" Value="#FFFFFF"/>
+  </Style>
+  
+  <Style Selector="Button.windowControl.close:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="#A53131"/>
+    <Setter Property="Foreground" Value="#FFFFFF"/>
+  </Style>
+  
   <Style Selector="ComboBox">
     <Setter Property="HorizontalAlignment" Value="Stretch"/>
     <Setter Property="MinHeight" Value="32"/>

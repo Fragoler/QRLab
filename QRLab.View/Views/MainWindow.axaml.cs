@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -22,7 +23,12 @@ public partial class MainWindow : Window
         PropertyChanged += (_, e) =>
         {
             if (e.Property == WindowStateProperty)
-                MaximizeWindowMenuItem.Header = WindowState == WindowState.Maximized ? "Восстановить" : "Развернуть";
+            {
+                var maximizeLabel = WindowState == WindowState.Maximized ? "Восстановить" : "Развернуть";
+                MaximizeWindowMenuItem.Header = maximizeLabel;
+                ToolTip.SetTip(MaximizeWindowButton, maximizeLabel);
+                AutomationProperties.SetName(MaximizeWindowButton, maximizeLabel);
+            }
         };
     }
 

@@ -471,6 +471,59 @@ public sealed class WindowTests
     }
 
     [AvaloniaFact]
+    public void TitleBarWindowControlButtonsControlWindowAndHighlightOnHover()
+    {
+        var window = new MainWindow { DataContext = TestApplicationFactory.CreateMainWindow() };
+        try
+        {
+            window.Show();
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
+
+            var titleBar = window.FindControl<Border>("TitleBar")!;
+            Assert.DoesNotContain(titleBar.GetVisualDescendants().OfType<TextBlock>(), text => text.Text == "●");
+
+            var minimize = window.FindControl<Button>("MinimizeWindowButton")!;
+            var maximize = window.FindControl<Button>("MaximizeWindowButton")!;
+            var close = window.FindControl<Button>("CloseWindowButton")!;
+
+            var buttons = new[] { (minimize, "minimize", "#343E41"), (maximize, "maximize", "#343E41"), (close, "close", "#C43E3E") };
+            foreach (var (button, expectedSource, expectedHoverColor) in buttons)
+            {
+                var icon = Assert.Single(button.GetVisualDescendants().OfType<SvgIcon>());
+                Assert.Equal(expectedSource, icon.Source);
+                Assert.Equal(Colors.White, Assert.IsAssignableFrom<ISolidColorBrush>(icon.Foreground).Color);
+
+                var presenter = button.GetVisualDescendants().OfType<Avalonia.Controls.Presenters.ContentPresenter>().Single();
+                Assert.Equal(Colors.Transparent, Assert.IsAssignableFrom<ISolidColorBrush>(presenter.Background).Color);
+
+                var center = button.TranslatePoint(new Point(button.Bounds.Width / 2, button.Bounds.Height / 2), window)!.Value;
+                window.MouseMove(center);
+                Dispatcher.UIThread.RunJobs();
+                Assert.True(button.IsPointerOver);
+                Assert.Equal(Color.Parse(expectedHoverColor), Assert.IsAssignableFrom<ISolidColorBrush>(presenter.Background).Color);
+                Assert.Equal(Colors.White, Assert.IsAssignableFrom<ISolidColorBrush>(icon.Foreground).Color);
+            }
+
+            maximize.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Assert.Equal(WindowState.Maximized, window.WindowState);
+            Assert.Equal("Восстановить", ToolTip.GetTip(maximize));
+
+            maximize.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Assert.Equal(WindowState.Normal, window.WindowState);
+            Assert.Equal("Развернуть", ToolTip.GetTip(maximize));
+
+            minimize.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Assert.Equal(WindowState.Minimized, window.WindowState);
+            window.WindowState = WindowState.Normal;
+
+            close.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Assert.False(window.IsVisible);
+        }
+        finally { window.Close(); }
+    }
+
+    [AvaloniaFact]
     public void AllThreeScreensLoadAndNavigationChangesVisibleContent()
     {
         var vm = TestApplicationFactory.CreateMainWindow();

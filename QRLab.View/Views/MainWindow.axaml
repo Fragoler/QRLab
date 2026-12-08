@@ -48,7 +48,26 @@
           </Button>
           <TextBlock Text="QRLab" FontWeight="Bold" FontSize="15"/>
         </StackPanel>
-        <TextBlock Grid.Column="2" Text="●" Classes="accent" FontSize="10" LetterSpacing="1"/>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+          <Button x:Name="MinimizeWindowButton"
+                  Classes="windowControl"
+                  Click="MinimizeWindowClick"
+                  AutomationProperties.Name="Свернуть">
+            <icons:SvgIcon Source="minimize" Width="13" Height="13"/>
+          </Button>
+          <Button x:Name="MaximizeWindowButton"
+                  Classes="windowControl"
+                  Click="MaximizeWindowClick"
+                  AutomationProperties.Name="Развернуть">
+            <icons:SvgIcon Source="maximize" Width="13" Height="13"/>
+          </Button>
+          <Button x:Name="CloseWindowButton"
+                  Classes="windowControl close"
+                  Click="ExitWindowClick"
+                  AutomationProperties.Name="Закрыть">
+            <icons:SvgIcon Source="close" Width="13" Height="13"/>
+          </Button>
+        </StackPanel>
       </Grid>
     </Border>
     <ContentControl Grid.Row="1" Content="{Binding SelectedScreen}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
