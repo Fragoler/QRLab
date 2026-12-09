@@ -7,7 +7,7 @@
         x:Class="QRLab.View.Views.MainWindow"
         Icon="/Assets/QRLab.ico"
         x:DataType="vm:MainWindowViewModel" 
-        Title="QRLab — лаборатория устойчивости кодов" 
+        Title="QRLab" 
         Width="1440" Height="940" 
         MinWidth="1180" MinHeight="760" 
         WindowDecorations="BorderOnly"
