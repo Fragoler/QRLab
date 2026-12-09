@@ -31,7 +31,7 @@ public sealed class PerSampleSeedTests
         {
             var frame = Assert.Single(sample.Mutations.Frames);
             Assert.Equal(options, frame.Options);
-            var seed = 42 + (perSample ? sample.Preview.Number : 0);
+            var seed = MutationDefaults.Seed + (perSample ? sample.Preview.Number : 0);
             Assert.Equal(Expected(sample.Preview.Image, options, seed).Data.ToArray(), frame.Image.Data.ToArray());
         }
         var first = workspace.Samples[0].Image.Data.ToArray();
@@ -132,8 +132,8 @@ public sealed class PerSampleSeedTests
     }
 
     private static MutationOptions Options(MutationKind kind, bool perSample) => kind == MutationKind.SaltAndPepper
-        ? new SaltAndPepperOptions { Seed = 42, RandomForEachSample = perSample, DensityPercent = 25 }
-        : new PrintDefectsOptions { Seed = 42, RandomForEachSample = perSample, Count = 35, Diameter = 1 };
+        ? new SaltAndPepperOptions { Seed = MutationDefaults.Seed, RandomForEachSample = perSample, DensityPercent = 25 }
+        : new PrintDefectsOptions { Seed = MutationDefaults.Seed, RandomForEachSample = perSample, Count = 35, Diameter = 1 };
 
     private static RasterImage Expected(RasterImage image, MutationOptions options, int seed) => options switch
     {

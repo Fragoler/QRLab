@@ -169,12 +169,12 @@ public sealed class WindowTests
                 var options = vm.Mutations.SelectedOperation!.Options;
                 if (options is SaltAndPepperOptions noise)
                 {
-                    Assert.True(noise.RandomForEachSample); Assert.Equal(42, noise.Seed);
+                    Assert.True(noise.RandomForEachSample); Assert.Equal(MutationDefaults.Seed, noise.Seed);
                 }
                 else
                 {
                     var defects = Assert.IsType<PrintDefectsOptions>(options);
-                    Assert.True(defects.RandomForEachSample); Assert.Equal(42, defects.Seed);
+                    Assert.True(defects.RandomForEachSample); Assert.Equal(MutationDefaults.Seed, defects.Seed);
                 }
                 var image = vm.Mutations.PreviewImage;
                 check.IsChecked = false;

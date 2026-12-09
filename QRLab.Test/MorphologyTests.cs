@@ -45,7 +45,7 @@ public sealed class MorphologyTests
     public void MorphologyMatchesRepeatedNeighborhoodExtremaOnColorImage(bool dilation, int radiusX, int radiusY, int iterations)
     {
         const int width = 7, height = 5;
-        var random = new Random(42);
+        var random = new Random(MutationDefaults.Seed);
         var source = Image(width, height, (_, _) => new SKColor((byte)random.Next(256), (byte)random.Next(256), (byte)random.Next(256)));
         var before = source.Data.ToArray();
         MorphologyOptions options = dilation ? new DilationOptions() : new ErosionOptions();
