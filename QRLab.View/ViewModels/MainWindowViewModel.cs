@@ -10,21 +10,24 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     public MutationsViewModel Mutations { get; }
     public ReadingViewModel Reading { get; }
     public ComparisonViewModel Comparison { get; }
-    
+    public Update.UpdateViewModel Update { get; }
+
     public IReadOnlyList<ScreenViewModel> Screens { get; }
-    
+
     [ObservableProperty] private ScreenViewModel _selectedScreen;
     [ObservableProperty] private bool _isAboutOpen;
 
     public MainWindowViewModel(Workspace.WorkspaceViewModel workspace, Generation.GenerationViewModel generation,
-        MutationsViewModel mutations, ReadingViewModel reading, ComparisonViewModel comparison)
+        MutationsViewModel mutations, ReadingViewModel reading, ComparisonViewModel comparison, Update.UpdateViewModel update)
     {
         Workspace = workspace;
         Generation = generation;
         Mutations = mutations;
         Reading = reading;
         Comparison = comparison;
+        Update = update;
         Screens = [Generation, Mutations, Reading, Comparison];
+
         _selectedScreen = Generation;
     }
     [RelayCommand] private void Navigate(string number) => SelectedScreen = Screens.First(screen => screen.Number == number);
