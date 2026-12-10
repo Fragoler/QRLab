@@ -13,11 +13,10 @@
   </PropertyGroup>
   
   <ItemGroup>
-    <TrimmerRootAssembly Include="QRLab" />
-    <TrimmerRootAssembly Include="QRLab.Core" />
-    <TrimmerRootAssembly Include="QRLab.Image" />
     <ProjectReference Include="../QRLab.Core/QRLab.Core.csproj" />
     <ProjectReference Include="../QRLab.Image/QRLab.Image.csproj" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <TrimmerRootAssembly Include="Velopack" />
     <PackageReference Include="Avalonia" Version="12.1.4" />
     <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />

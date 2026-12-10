@@ -7,6 +7,7 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.VisualTree;
 using QRLab.View.Controls;
+using QRLab.View.ViewModels;
 
 namespace QRLab.View.Views;
 
@@ -34,6 +35,8 @@ public partial class MainWindow : Window
     private void ExitWindowClick(object? sender, RoutedEventArgs e) => Close();
     private void MinimizeWindowClick(object? sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
     private void MaximizeWindowClick(object? sender, RoutedEventArgs e) => ToggleMaximized();
+    private void UpdateWindowClick(object? sender, RoutedEventArgs e) =>
+        _ = (DataContext as MainWindowViewModel)?.Update.ApplyAsync();
 
     private void ToggleMaximized() =>
         WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;

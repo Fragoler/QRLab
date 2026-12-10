@@ -31,9 +31,10 @@ public static class ApplicationViewModels
         var mutationsVm = new MutationsViewModel(workspace, mutationService);
         var readingVm = new ReadingViewModel(workspace, recognition, reportExporter);
         var comparisonVm = new ComparisonViewModel(workspace, readingVm);
-        
+        var updateVm = new Update.UpdateViewModel();
+
         workspace.ShowNotice($"Подготовлено {workspace.SampleCount} образцов");
-        
-        return new MainWindowViewModel(workspace, generationVm, mutationsVm, readingVm, comparisonVm);
+
+        return new MainWindowViewModel(workspace, generationVm, mutationsVm, readingVm, comparisonVm, updateVm);
     }
 }

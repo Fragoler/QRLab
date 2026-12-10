@@ -1,14 +1,18 @@
 using Avalonia;
+using Velopack;
 
 namespace QRLab.View;
 
 internal static class Program
 {
     [STAThread]
-    public static void Main(string[] args) =>
+    public static void Main(string[] args)
+    {
+        VelopackApp.Build().Run();
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+    }
 
-    public static AppBuilder BuildAvaloniaApp() =>
+    private static AppBuilder BuildAvaloniaApp() =>
         AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont().LogToTrace();
 }
 

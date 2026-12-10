@@ -50,6 +50,15 @@
           <TextBlock Text="QRLab" FontWeight="Bold" FontSize="15"/>
         </StackPanel>
         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+          <Button x:Name="UpdateWindowButton"
+                  Classes="windowControl"
+                  IsVisible="{Binding Update.IsUpdateAvailable}"
+                  IsEnabled="{Binding !Update.IsBusy}"
+                  Click="UpdateWindowClick"
+                  ToolTip.Tip="{Binding Update.Banner}"
+                  AutomationProperties.Name="Обновить приложение">
+            <icons:SvgIcon Source="load" Width="13" Height="13" Foreground="{DynamicResource ActiveIconBrush}"/>
+          </Button>
           <Button x:Name="MinimizeWindowButton"
                   Classes="windowControl"
                   Click="MinimizeWindowClick"
